@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{Predicting Non-Functional Rural Water Points from Pre-Inspection Records:\\
+A Cross-Country Evaluation on WPdx+}
+\author{TODO Member 1 \and TODO Member 2\\[2pt]
+\small Data Mining and Machine Learning, Griffith College Dublin}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------- 200-250 words
+\begin{abstract}
+TODO: problem, research question, methods, key results, conclusion.
+\end{abstract}
+
+% ---------------------------------------------------------------- ~500 words
+\section{Introduction}
+\label{sec:intro}
+Hundreds of thousands of rural communities depend on hand pumps, boreholes and taps that frequently break and stay broken
+because nobody knows they have stopped working. This project supports UN Sustainable Development Goal~6 (clean water and
+sanitation) by predicting which water points are likely not working, so that inspection and repair can be prioritised.
+
+\paragraph{Research question.} Using only information available before an inspection visit, does class-weighted gradient
+boosting identify water points with no water (\texttt{status\_id} = No) better than a logistic-regression baseline,
+improving recall by at least 10 percentage points while keeping precision $\geq 0.70$, when evaluated on countries not
+seen during training?
+
+TODO: hypothesis, framework used (e.g.\ CRISP-DM), outline of the paper.
+
+% ---------------------------------------------------------------- ~900 words
+\section{Related Work}
+\label{sec:related}
+TODO: critical review (sources from the last 3 years, peer-reviewed or official reports). Compare data, methods and
+metrics; identify the gap this project addresses; state how the literature shapes the RQ, features, methods and evaluation.
+
+% ---------------------------------------------------------------- ~1,400 words
+\section{Methodology}
+\label{sec:method}
+\subsection{Dataset}
+We use a dated snapshot (retrieved 2 December 2026) of the Water Point Data Exchange Plus dataset~\citep{wpdx}: 440,270
+water points in 19 countries, 73 columns, released under CC~BY-SA. TODO: describe the features.
+
+\subsection{Exploratory data analysis}
+TODO
+
+\subsection{Preprocessing}
+TODO: target definition (\texttt{status\_id} vs \texttt{status\_clean}), leakage removal, missing values, outliers, encoding.
+
+\subsection{Splitting strategy}
+TODO: country hold-out / grouped cross-validation.
+
+\subsection{Techniques and hyperparameter tuning}
+TODO: logistic regression baseline, gradient boosting~\citep{sklearn}, tuning procedure and seeds.
+
+% ---------------------------------------------------------------- ~1,200 words
+\section{Evaluation and Results}
+\label{sec:results}
+\subsection{Metrics}
+TODO
+\subsection{Results and comparison with the baseline}
+TODO
+\subsection{Error analysis}
+TODO
+\subsection{Limitations and threats to validity}
+TODO
+\subsection{Ethics, bias and GDPR}
+TODO: licence and attribution, photo/notes columns removed, country-level fairness.
+
+% ---------------------------------------------------------------- ~400 words
+\section{Conclusions and Future Work}
+\label{sec:conclusion}
+TODO: answer to the RQ, implications, deployment considerations, future work.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Generative AI Declaration}
+TODO: tools used, for what (planning, editing, support), and how outputs were checked.
+
+\section{Notebook and Repository}
+Repository: \url{https://gitlab.griffith.ie/TODO}. Notebook: \texttt{notebooks/wpdx\_analysis.ipynb}.
+
+\end{document}
